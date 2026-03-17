@@ -1,0 +1,22 @@
+services:
+  app: 
+    build: .
+    container_name: python_dev_container
+    volumes:
+      - .:/app
+      # 持久化 Hugging Face 模型，這樣下載過一次後，下次啟動就不用重抓數 GB 的模型
+      - huggingface_cache:/app/.cache/huggingface
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1 # 讓 log 即時印出，方便除錯
+    stdin_open: true       # 等同於 -i
+    tty: true              # 等同於 -t
+  
+networks:
+  ai_network:
+    driver: bridge
+
+volumes:
+  huggingface_cache:
+    name: huggingface_cache
