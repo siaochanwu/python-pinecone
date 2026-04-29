@@ -1,2 +1,6 @@
 sentence-transformers
 pinecone
+firecrawl-py
+langchain-text-splitters
+tqdm
+typing
